@@ -1,123 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hilton Junior School (HJS) | Jinja, Uganda — In God We Trust</title>
-  <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a224e">
+  <meta name="description" content="Hilton Junior School in Jinja Northern Division, Uganda. Discover our learning approach, academic programmes and admissions information.">
+  <title>Hilton Junior School | Jinja, Uganda</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --navy-deep: #05122B;
-      --navy: #0A224E;
-      --crimson: #C8102E;
-      --crimson-dark: #9B0A21;
-      --gold: #D4AF37;
-      --gold-soft: #F3E5AB;
-      --ivory: #FAF8F5;
-      --white: #FFFFFF;
-      --text: #161E2E;
-      --muted: #525E75;
-      --border: rgba(10, 34, 78, 0.12);
-      --shadow: 0 20px 50px rgba(5, 18, 43, 0.1);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.65; overflow-x: hidden; }
-    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--navy); line-height: 1.15; font-weight: 700; }
-    .container { width: min(1200px, 92%); margin: 0 auto; }
-
-    /* Utility Bar */
-    .utility-bar { background: var(--navy-deep); color: #DCE6F7; font-size: 0.83rem; padding: 0.55rem 0; border-bottom: 2px solid var(--crimson); }
-    .utility-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-    .utility-right { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
-    .utility-link { color: #FFF; text-decoration: none; font-weight: 600; }
-    .portal-pill { background: var(--crimson); color: #FFF; border: none; padding: 0.3rem 0.85rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
-
-    /* Header */
-    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); box-shadow: 0 6px 24px rgba(5,18,43,0.06); }
-    .nav-container { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; }
-    .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
-    .brand-logo { width: 56px; height: 56px; object-fit: contain; border-radius: 50%; }
-    .brand-name { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; color: var(--navy); }
-    .brand-motto { display: block; font-size: 0.73rem; font-weight: 700; color: var(--crimson); letter-spacing: 0.13em; }
-    .main-nav ul { display: flex; list-style: none; align-items: center; gap: 1.5rem; }
-    .main-nav a { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 0.93rem; transition: color 0.2s; }
-    .main-nav a:hover { color: var(--crimson); }
-    .btn-nav-cta { background: var(--crimson); color: #FFF !important; padding: 0.6rem 1.25rem; border-radius: 8px; }
-    .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
-    .nav-toggle span { width: 26px; height: 3px; background: var(--navy); }
-
-    /* Animated Hero */
-    .hero { position: relative; background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #153B80 100%); color: #FFF; padding: 5.5rem 0 4.5rem; overflow: hidden; }
-    .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .aurora-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; pointer-events: none; animation: floatOrb 12s ease-in-out infinite alternate; }
-    .orb-1 { width: 480px; height: 480px; background: #1D4ED8; top: -140px; left: -100px; }
-    .orb-2 { width: 420px; height: 420px; background: var(--crimson); bottom: -140px; right: -80px; animation-delay: -5s; }
-    @keyframes floatOrb { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(35px,-25px) scale(1.08); } }
-
-    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 2.5rem; align-items: center; margin-bottom: 3.5rem; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(212,175,55,0.45); color: var(--gold-soft); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; padding: 0.42rem 1rem; border-radius: 999px; margin-bottom: 1.2rem; }
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; animation: pulse 2s infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); } 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
-    .hero h1 { color: #FFF; font-size: clamp(2.5rem, 5vw, 4.1rem); margin-bottom: 1.15rem; }
-    .hero-lead { font-size: 1.12rem; color: #DCE6F7; max-width: 640px; margin-bottom: 2rem; }
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-    .crest-halo { width: 260px; height: 260px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(212,175,55,0.45); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 60px rgba(0,0,0,0.35); animation: levitate 5s ease-in-out infinite; }
-    .crest-halo img { width: 195px; height: 195px; object-fit: contain; }
-    @keyframes levitate { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-
-    .btn { display: inline-block; padding: 0.9rem 1.75rem; border-radius: 10px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-size: 0.95rem; transition: transform 0.2s, box-shadow 0.2s; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-crimson { background: var(--crimson); color: #FFF; box-shadow: 0 10px 25px rgba(200,16,46,0.35); }
-    .btn-navy { background: var(--navy); color: #FFF; }
-    .btn-outline-light { border: 1.5px solid rgba(255,255,255,0.65); color: #FFF; background: rgba(255,255,255,0.06); }
-    .btn-light { background: #FFF; color: var(--navy); }
-    .full-width { width: 100%; }
-
-    .hero-metrics { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; }
-    .metric-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.16); border-top: 3px solid var(--gold); padding: 1.3rem; border-radius: 14px; }
-    .metric-num { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: #FFF; }
-    .metric-label { font-size: 0.88rem; color: #D3DDF0; }
-
-    /* Sections */
-    .section { padding: 5rem 0; }
-    .section-light { background: var(--white); }
-    .section-ivory { background: var(--ivory); }
-    .section-navy { background: var(--navy-deep); color: #FFF; }
-    .text-center { text-align: center; }
-    .eyebrow { display: inline-block; color: var(--crimson); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.15em; margin-bottom: 0.6rem; text-transform: uppercase; }
-    .eyebrow.gold { color: var(--gold-soft); }
-    .section-header { max-width: 720px; margin: 0 auto 3rem; }
-    .section-header h2 { font-size: clamp(2rem, 3.6vw, 2.85rem); margin-bottom: 0.75rem; }
-    .section-header.light h2 { color: #FFF; }
-    .section-header.light p { color: #D5DFEF; }
-
-    /* About */
-    .split-grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 3.5rem; align-items: center; }
-    .crest-showcase { background: var(--ivory); border: 1px solid var(--border); border-top: 5px solid var(--navy); border-radius: 18px; padding: 2.5rem; text-align: center; box-shadow: var(--shadow); }
-    .crest-showcase img { width: 200px; height: 200px; object-fit: contain; margin-bottom: 1rem; }
-    .split-text h2 { font-size: 2.4rem; margin-bottom: 1rem; }
-    .split-text p { margin-bottom: 1rem; color: var(--muted); }
-    .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.6rem; }
-    .pillar { background: var(--ivory); padding: 1.25rem; border-left: 4px solid var(--crimson); border-radius: 10px; }
-
-    /* Tabs */
-    .tabs-bar { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
-    .tab-btn { background: #FFF; border: 1.5px solid var(--border); color: var(--navy); padding: 0.8rem 1.45rem; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    .tab-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeUp 0.4s ease; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .academic-card { background: #FFF; border: 1px solid var(--border); border-radius: 18px; padding: 2.5rem; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; box-shadow: var(--shadow); }
-    .check-list { list-style: none; margin-top: 1.1rem; }
-    .check-list li { padding-left: 1.6rem; position: relative; margin-bottom: 0.55rem; font-weight: 500; }
-    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--crimson); font-weight: 800; }
-    .academic-highlight { background: var(--ivory); padding: 1.8rem; border-radius: 12px; border-top: 4px solid var(--crimson); }
-    .badge-navy { display: inline-block; background: var(--navy); color: #FFF; font-size: 0.74rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 6px; margin-bottom: 0.8rem; }
-
-    /* Campus & Gallery */
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; margin-bottom: 3rem; }
+    :root{--navy:#0a224e;--navy2:#061533;--red:#c8102e;--gold:#d4af37;--ivory:#faf8f5;--ink:#182338;--muted:#5c687b;--line:#e5e9f0;--shadow:0 18px 48px rgba(6,21,51,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);line-height:1.65}a{color:inherit}img{max-width:100%;display:block}.container{width:min(1160px,92%);margin:auto}
+    h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;line-height:1.16;color:var(--navy);margin:0 0 .8rem}p{margin:.3rem 0 1rem}.utility{background:var(--navy2);color:#e8eef8;font-size:.86rem;padding:.5rem 0}.utility-inner{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.utility a{color:#fff;text-decoration:none;font-weight:700}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;min-width:0}.brand img{width:54px;height:54px;object-fit:contain}.brand strong{display:block;font:700 1.2rem "Playfair Display",Georgia,serif;color:var(--navy)}.brand small{display:block;color:var(--red);font-size:.68rem;letter-spacing:.12em;font-weight:800}.nav-links{display:flex;align-items:center;gap:1.4rem}.nav-links a{text-decoration:none;font-size:.91rem;font-weight:700;color:var(--navy)}.nav-links a:hover{color:var(--red)}.nav-links .cta{background:var(--red);color:white;padding:.65rem 1rem;border-radius:8px}.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:8px;padding:.55rem .7rem;font-size:1.2rem;color:var(--navy)}
+    .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 82% 20%,rgba(200,16,46,.28),transparent 27%),linear-gradient(125deg,var(--navy2),var(--navy) 66%,#173c7b);padding:5.2rem 0 4rem}.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(212,175,55,.35);border-radius:50%;right:-180px;bottom:-260px;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02)}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr .6fr;gap:3rem;align-items:center}.eyebrow{display:inline-block;color:var(--red);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.7rem}.hero .eyebrow{color:#f2d987}.hero h1{color:#fff;font-size:clamp(2.5rem,5.2vw,4.6rem);max-width:760px;margin-bottom:1.2rem}.hero p{color:#e1e9f7;font-size:1.08rem;max-width:650px}.hero-actions{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:1.8rem}.btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;border:0;border-radius:9px;padding:.85rem 1.25rem;font:700 .94rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn-red{background:var(--red);color:white}.btn-white{background:white;color:var(--navy)}.crest{width:min(260px,75%);aspect-ratio:1;margin:auto;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.55);display:grid;place-items:center;box-shadow:0 22px 55px rgba(0,0,0,.25)}.crest img{width:76%;height:76%;object-fit:contain}
+    .trust-strip{background:var(--ivory);border-bottom:1px solid var(--line)}.trust-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1.2rem 0}.trust-item{text-align:center;font-weight:800;color:var(--navy);font-size:.9rem}.trust-item span{display:block;color:var(--red);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+    section{padding:5rem 0}.section-ivory{background:var(--ivory)}.section-dark{background:var(--navy2);color:white}.section-dark h2,.section-dark h3{color:white}.section-heading{max-width:720px;margin:0 auto 2.7rem;text-align:center}.section-heading h2{font-size:clamp(2rem,4vw,3rem)}.section-heading p{color:var(--muted)}.section-dark .section-heading p{color:#d5dfef}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}.crest-card{background:white;border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:18px;padding:2rem;text-align:center;box-shadow:var(--shadow)}.crest-card img{width:190px;height:190px;object-fit:contain;margin:0 auto 1rem}.crest-card strong{color:var(--navy);font-family:"Playfair Display",Georgia,serif;font-size:1.2rem}.about-copy h2{font-size:2.4rem}.about-copy p{color:var(--muted)}.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.5rem}.pillar{background:var(--ivory);border-left:4px solid var(--red);padding:1rem 1.1rem;border-radius:8px}.pillar h3{font-size:1.2rem;margin-bottom:.3rem}.pillar p{font-size:.9rem;margin:0}
+    .tabs{display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap;margin-bottom:1.5rem}.tab{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:.7rem 1.1rem;font:700 .9rem "DM Sans",sans-serif;cursor:pointer}.tab[aria-selected="true"]{background:var(--navy);color:white;border-color:var(--navy)}.tab-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:2rem;box-shadow:var(--shadow)}.tab-panel.active{display:grid;grid-template-columns:1.4fr .6fr;gap:2rem}.tab-panel h3{font-size:1.7rem}.tab-panel p,.tab-panel li{color:var(--muted)}.tab-panel ul{padding-left:1.2rem}.highlight{background:var(--ivory);padding:1.4rem;border-radius:12px;border-top:4px solid var(--red)}.highlight strong{color:var(--navy)}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}.feature{padding:1.6rem;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.055)}.feature .symbol{font-size:1.7rem}.feature h3{font-size:1.3rem;margin:.5rem 0;color:white}.feature p{color:#d5dfef;margin:0;font-size:.94rem}
+    .admissions-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}.steps{list-style:none;padding:0;margin:1.4rem 0}.steps li{padding:.85rem 0 .85rem 3rem;position:relative;border-bottom:1px solid var(--line)}.steps b{position:absolute;left:0;top:.8rem;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white}.form-card{background:white;padding:1.7rem;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}label{display:block;font-size:.86rem;font-weight:700;color:var(--navy);margin:.8rem 0 .35rem}input,select,textarea{width:100%;padding:.8rem .85rem;border:1px solid #ccd4e0;border-radius:8px;font:inherit;color:var(--ink);background:white}input:focus,select:focus,textarea:focus{outline:3px solid rgba(10,34,78,.12);border-color:var(--navy)}textarea{min-height:95px;resize:vertical}.form-card button{width:100%;margin-top:1rem}.form-note{font-size:.82rem;color:var(--muted)}#formFeedback{min-height:1.4rem;color:var(--navy);font-weight:700;font-size:.9rem}
+    .contact-card{background:white;color:var(--ink);padding:2rem;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;box-shadow:var(--shadow)}.contact-card h2{font-size:2rem}.contact-card p{color:var(--muted)}.contact-actions{display:flex;gap:.7rem;flex-wrap:wrap}.contact-actions a{white-space:nowrap}
+    footer{background:#041027;color:#d5dfef;padding:2rem 0;font-size:.88rem}.footer-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.footer-inner a{color:white;text-decoration:none}.whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:30;background:#168b4b;color:white;text-decoration:none;border-radius:999px;padding:.8rem 1rem;font-weight:800;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+    @media(max-width:850px){.nav-links{gap:.8rem}.nav-links a{font-size:.83rem}.hero-grid{grid-template-columns:1fr .55fr;gap:1rem}.about-grid{gap:2rem}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.utility-inner{justify-content:center;text-align:center}.nav{min-height:72px}.brand img{width:46px;height:46px}.brand strong{font-size:1rem}.brand small{font-size:.58rem}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:1rem 4%;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:.2rem}.nav-links.open{display:flex}.nav-links a{padding:.7rem;font-size:.95rem}.nav-links .cta{text-align:center;margin-top:.4rem}.hero{padding:3.8rem 0}.hero-grid{grid-template-columns:1fr}.crest{width:150px;grid-row:1}.hero h1{font-size:2.55rem}.trust-inner{grid-template-columns:1fr;gap:.6rem}.trust-item{padding:.25rem}.trust-item span{display:inline;margin-right:.35rem}.about-grid,.admissions-grid{grid-template-columns:1fr}.crest-card{max-width:340px;margin:auto}.pillars{grid-template-columns:1fr 1fr}.tab-panel.active{grid-template-columns:1fr;padding:1.3rem}.feature-grid{grid-template-columns:1fr}.section{padding:3.5rem 0}.contact-card{align-items:flex-start;flex-direction:column}.contact-actions{width:100%}.contact-actions a{flex:1}.whatsapp-float{right:12px;bottom:12px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="utility"><div class="container utility-inner"><span>Hilton Junior School · Jinja Northern Division, Uganda</span><span>Call us: <a href="tel:+256780545167">+256 780 545167</a></span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Hilton Junior School home"><img src="/logo.png" alt="Hilton Junior School crest"><span><strong>HILTON JUNIOR SCHOOL</strong><small>IN GOD WE TRUST</small></span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About Us</a><a href="#academics">Academics</a><a href="#admissions">Admissions</a><a href="#life">School Life</a><a href="#contact" class="cta">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div><span class="eyebrow">Welcome to Hilton Junior School</span><h1>Growing bright minds. Building a better future.</h1><p>A welcoming learning community in Jinja Northern Division, Uganda, committed to helping every child learn, grow and develop good values.</p><div class="hero-actions"><a class="btn btn-red" href="#admissions">Enquire about Admissions</a><a class="btn btn-white" href="#about">Discover Our School</a></div></div>
+        <div class="crest"><img src="/logo.png" alt="Hilton Junior School logo"></div>
+      </div>
+    </section>
+    <div class="trust-strip"><div class="container trust-inner"><div class="trust-item"><span>Our location</span>Jinja, Uganda</div><div class="trust-item"><span>Our commitment</span>Learning and character</div><div class="trust-item"><span>Our motto</span>In God We Trust</div></div></div>
+    <section id="about"><div class="container about-grid">
+      <div class="crest-card"><img src="/logo.png" alt="Hilton Junior School crest"><strong>Hilton Junior School</strong><p>Jinja Northern Division</p></div>
+      <div class="about-copy"><span class="eyebrow">Who We Are</span><h2>A school community where every learner matters.</h2><p>Hilton Junior School is a learning community based in Jinja Northern Division, Uganda. We aim to provide a supportive environment where children can build knowledge, confidence, discipline and respect for others.</p><p>Our school motto, <strong>“In God We Trust,”</strong> reflects the importance we place on faith, integrity and positive character.</p>
+        <div class="pillars"><article class="pillar"><h3>Our Vision</h3><p>To nurture confident, responsible learners prepared to contribute positively to society.</p></article><article class="pillar"><h3>Our Mission</h3><p>To support learners through purposeful teaching, guidance and a caring school community.</p></article><article class="pillar"><h3>Our Values</h3><p>Faith, respect, responsibility, discipline and a love of learning.</p></article><article class="pillar"><h3>Our Approach</h3><p>Encouraging curiosity, participation, good habits and steady progress.</p></article></div>
+      </div>
+    </div></section>
+    <section class="section-ivory" id="academics"><div class="container"><div class="section-heading"><span class="eyebrow">Learning at Hilton</span><h2>Academics and learning</h2><p>Explore our learning approach and programme information. Contact the school for current class availability and curriculum details.</p></div>
+      <div class="tabs" role="tablist" aria-label="Academic information"><button class="tab" type="button" role="tab" aria-selected="true" aria-controls="tab-learning" data-tab="learning">Learning Approach</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-programmes" data-tab="programmes">Programmes</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-support" data-tab="support">Learner Support</button></div>
+      <div class="tab-panel active" id="tab-learning" role="tabpanel"><div><h3>Learning with purpose</h3><p>We believe children learn best when lessons are engaging, well guided and connected to everyday life. Our approach encourages learners to ask questions, practise skills and develop confidence.</p><ul><li>Clear teaching and guided practice</li><li>Participation, discussion and creative thinking</li><li>Positive discipline and responsible behaviour</li></ul></div><aside class="highlight"><strong>For parents and guardians</strong><p>Speak with the school to learn about the current class structure, timetable and learning materials.</p><a class="btn btn-red" href="#contact">Ask the School</a></aside></div>
+      <div class="tab-panel" id="tab-programmes" role="tabpanel"><div><h3>Academic programmes</h3><p>Our school provides junior-school learning. For the latest details on classes offered, curriculum coverage, school calendar and co-curricular activities, please contact the administration.</p><ul><li>Class and subject information</li><li>Learning materials and assessment guidance</li><li>School calendar and term updates</li></ul></div><aside class="highlight"><strong>Need specific information?</strong><p>Our team can guide you on programme availability and the appropriate entry class for your child.</p><a class="btn btn-red" href="https://wa.me/256780545167?text=Hello%20Hilton%20Junior%20School%2C%20please%20share%20your%20current%20academic%20programmes." target="_blank" rel="noopener">WhatsApp Enquiry</a></aside></div>
+      <div class="tab-panel" id="tab-support" role="tabpanel"><div><h3>Supporting every learner</h3><p>We value a positive partnership between teachers, learners and families. Parents and guardians are encouraged to stay in touch with the school about learner progress and support needs.</p><ul><li>Parent–school communication</li><li>Guidance on learner progress</li><li>Encouragement of good study habits</li></ul></div><aside class="highlight"><strong>Work together with us</strong><p>Contact the school to discuss how we can support your child's learning journey.</p><a class="btn btn-red" href="#contact">Contact Administration</a></aside></div>
+    </div></section>
+    <section class="section-dark" id="life"><div class="container"><div class="section-heading"><span class="eyebrow" style="color:#f2d987">Beyond the Classroom</span><h2>Growing in knowledge and character</h2><p>We want learners to develop skills and habits that help them thrive at school and beyond.</p></div><div class="feature-grid"><article class="feature"><div class="symbol">📘</div><h3>Learning</h3><p>Building knowledge, literacy, numeracy and confidence through guided learning.</p></article><article class="feature"><div class="symbol">🤝</div><h3>Good Character</h3><p>Practising respect, responsibility, kindness and positive relationships.</p></article><article class="feature"><div class="symbol">🌱</div><h3>Personal Growth</h3><p>Encouraging curiosity, self-discipline and a willingness to keep improving.</p></article></div></div></section>
+    <section class="section-ivory" id="admissions"><div class="container admissions-grid"><div><span class="eyebrow">Join Our School</span><h2 style="font-size:2.5rem">Admissions and enquiries</h2><p>We welcome enquiries from parents and guardians interested in Hilton Junior School. Contact our team to confirm available places, entry requirements, fees and the documents needed.</p><ol class="steps"><li><b>1</b><strong>Make an enquiry</strong><br>Tell us about your child and the class you are interested in.</li><li><b>2</b><strong>Speak with the school</strong><br>Confirm availability, requirements and the admission process.</li><li><b>3</b><strong>Visit and apply</strong><br>Arrange a visit and obtain the official application guidance.</li></ol><p class="form-note">Submitting this enquiry opens WhatsApp with your message. It does not automatically complete an admission application.</p></div>
+      <form class="form-card" id="admissionForm"><h3>Send an admission enquiry</h3><label for="parentName">Parent / Guardian name</label><input id="parentName" name="parentName" autocomplete="name" required><label for="parentPhone">Your phone number</label><input id="parentPhone" name="parentPhone" type="tel" autocomplete="tel" required><label for="childName">Child's name</label><input id="childName" name="childName" required><label for="entryClass">Class of interest</label><select id="entryClass" name="entryClass" required><option value="">Select a class</option><option>Nursery</option><option>Primary 1</option><option>Primary 2</option><option>Primary 3</option><option>Primary 4</option><option>Primary 5</option><option>Primary 6</option><option>Primary 7</option><option>Not sure yet</option></select><label for="notes">Additional message (optional)</label><textarea id="notes" name="notes" placeholder="Any question you would like to ask?"></textarea><button class="btn btn-red" type="submit">Continue to WhatsApp</button><p id="formFeedback" aria-live="polite"></p></form>
+    </div></section>
+    <section id="contact"><div class="container"><div class="contact-card"><div><span class="eyebrow">Get in Touch</span><h2>We would be glad to hear from you.</h2><p>Hilton Junior School · Jinja Northern Division, Uganda</p><p><strong>Phone / WhatsApp:</strong> +256 780 545167</p></div><div class="contact-actions"><a class="btn btn-red" href="https://wa.me/256780545167" target="_blank" rel="noopener">WhatsApp Us</a><a class="btn" style="background:var(--ivory);color:var(--navy)" href="tel:+256780545167">Call the School</a></div></div></div></section>
+  </main>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Hilton Junior School. All rights reserved.</span><span>Jinja Northern Division, Uganda · <a href="https://wa.me/256780545167" target="_blank" rel="noopener">WhatsApp +256 780 545167</a></span></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/256780545167" target="_blank" rel="noopener" aria-label="Chat with Hilton Junior School on WhatsApp">WhatsApp</a>
+  <script>
+    (() => {
+      const year = document.getElementById("year");
+      if (year) year.textContent = new Date().getFullYear();
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", () => {
+          const open = navLinks.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+          menuBtn.textContent = open ? "×" : "☰";
+        });
+        navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.textContent = "☰";
+        }));
+      }
+      const tabs = [...document.querySelectorAll(".tab")];
+      const panels = [...document.querySelectorAll(".tab-panel")];
+      tabs.forEach(tab => tab.addEventListener("click", () => {
+        tabs.forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+        panels.forEach(panel => panel.classList.toggle("active", panel.id === tab.getAttribute("aria-controls")));
+      }));
+      const form = document.getElementById("admissionForm");
+      form?.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const parent = document.getElementById("parentName").value.trim();
+        const phone = document.getElementById("parentPhone").value.trim();
+        const child = document.getElementById("childName").value.trim();
+        const entryClass = document.getElementById("entryClass").value;
+        const notes = document.getElementById("notes").value.trim();
+        const message = "Hello Hilton Junior School, my name is " + parent + ". My phone number is " + phone + ". I would like to enquire about admission for " + child + " into " + entryClass + "." + (notes ? " Additional message: " + notes : "");
+        const url = "https://wa.me/256780545167?text=" + encodeURIComponent(message);
+        document.getElementById("formFeedback").textContent = "Opening WhatsApp with your enquiry…";
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
+</body>
+</html>
