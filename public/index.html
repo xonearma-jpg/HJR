@@ -4,210 +4,120 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hilton Junior School (HJS) | Jinja, Uganda — In God We Trust</title>
-  <meta name="description" content="Hilton Junior School (HJS) in Jinja Northern Division, Uganda. Offering international & national primary and early-childhood education. Motto: In God We Trust. Contact: +256 780 545167." />
-  <meta property="og:title" content="Hilton Junior School (HJS) — Jinja, Uganda" />
-  <meta property="og:description" content="Nurturing Tomorrow's Global Leaders in Faith & Knowledge. Motto: In God We Trust." />
-  <meta property="og:image" content="assets/logo.png" />
-  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body>
-  <div class="utility-bar">
-    <div class="container utility-inner">
-      <div class="utility-left">
-        <span><strong>Motto:</strong> In God We Trust</span>
-        <span class="divider">|</span>
-        <span>Jinja Northern Division, Uganda &bull; International &amp; National Curriculum</span>
-      </div>
-      <div class="utility-right">
-        <a href="tel:+256780545167" class="utility-link">&#9742; +256 780 545167</a>
-        <a href="https://wa.me" target="_blank" rel="noopener" class="utility-link">WhatsApp Admissions</a>
-        <a href="#portal" class="portal-pill">Parent &amp; Student Portal</a>
-      </div>
-    </div>
-  </div>
+  <style>
+    :root {
+      --navy-deep: #05122B;
+      --navy: #0A224E;
+      --crimson: #C8102E;
+      --crimson-dark: #9B0A21;
+      --gold: #D4AF37;
+      --gold-soft: #F3E5AB;
+      --ivory: #FAF8F5;
+      --white: #FFFFFF;
+      --text: #161E2E;
+      --muted: #525E75;
+      --border: rgba(10, 34, 78, 0.12);
+      --shadow: 0 20px 50px rgba(5, 18, 43, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.65; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--navy); line-height: 1.15; font-weight: 700; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
 
-  <header class="site-header" id="header">
-    <div class="container nav-container">
-      <a href="#" class="brand">
-        <img src="assets/logo.png" alt="Hilton Junior School Logo" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">HILTON JUNIOR SCHOOL</span>
-          <span class="brand-motto">HJS JINJA &bull; IN GOD WE TRUST</span>
-        </div>
-      </a>
+    /* Utility Bar */
+    .utility-bar { background: var(--navy-deep); color: #DCE6F7; font-size: 0.83rem; padding: 0.55rem 0; border-bottom: 2px solid var(--crimson); }
+    .utility-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .utility-right { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+    .utility-link { color: #FFF; text-decoration: none; font-weight: 600; }
+    .portal-pill { background: var(--crimson); color: #FFF; border: none; padding: 0.3rem 0.85rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
-        <span></span><span></span><span></span>
-      </button>
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); box-shadow: 0 6px 24px rgba(5,18,43,0.06); }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; }
+    .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+    .brand-logo { width: 56px; height: 56px; object-fit: contain; border-radius: 50%; }
+    .brand-name { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; color: var(--navy); }
+    .brand-motto { display: block; font-size: 0.73rem; font-weight: 700; color: var(--crimson); letter-spacing: 0.13em; }
+    .main-nav ul { display: flex; list-style: none; align-items: center; gap: 1.5rem; }
+    .main-nav a { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 0.93rem; transition: color 0.2s; }
+    .main-nav a:hover { color: var(--crimson); }
+    .btn-nav-cta { background: var(--crimson); color: #FFF !important; padding: 0.6rem 1.25rem; border-radius: 8px; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .nav-toggle span { width: 26px; height: 3px; background: var(--navy); }
 
-      <nav class="main-nav" id="mainNav">
-        <ul>
-          <li><a href="#about">About HJS</a></li>
-          <li><a href="#academics">Academics</a></li>
-          <li><a href="#campus">Campus &amp; Gallery</a></li>
-          <li><a href="#admissions">Admissions &amp; Fees</a></li>
-          <li><a href="#location">Location</a></li>
-          <li><a href="#contact" class="btn-nav-cta">Apply 2027</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+    /* Animated Hero */
+    .hero { position: relative; background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #153B80 100%); color: #FFF; padding: 5.5rem 0 4.5rem; overflow: hidden; }
+    .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .aurora-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; pointer-events: none; animation: floatOrb 12s ease-in-out infinite alternate; }
+    .orb-1 { width: 480px; height: 480px; background: #1D4ED8; top: -140px; left: -100px; }
+    .orb-2 { width: 420px; height: 420px; background: var(--crimson); bottom: -140px; right: -80px; animation-delay: -5s; }
+    @keyframes floatOrb { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(35px,-25px) scale(1.08); } }
 
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="hero-badge">JINJA NORTHERN DIVISION, UGANDA &bull; GLOBAL STANDARDS</div>
-      <h1>Nurturing Tomorrow’s Global Leaders in Faith &amp; Knowledge.</h1>
-      <p class="hero-lead">
-        Located in <strong>Jinja Northern Division, Uganda</strong>, <strong>Hilton Junior School (HJS)</strong> blends rigorous international pedagogy with Uganda’s richest values—cultivating curious thinkers, ethical leaders, and lifelong scholars.
-      </p>
-      <div class="hero-actions">
-        <a href="#admissions" class="btn btn-crimson">Begin Online Application</a>
-        <a href="#location" class="btn btn-outline-light">Visit Jinja Campus</a>
-      </div>
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 2.5rem; align-items: center; margin-bottom: 3.5rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(212,175,55,0.45); color: var(--gold-soft); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; padding: 0.42rem 1rem; border-radius: 999px; margin-bottom: 1.2rem; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); } 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .hero h1 { color: #FFF; font-size: clamp(2.5rem, 5vw, 4.1rem); margin-bottom: 1.15rem; }
+    .hero-lead { font-size: 1.12rem; color: #DCE6F7; max-width: 640px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-      <div class="hero-metrics">
-        <div class="metric-card">
-          <span class="metric-num">100%</span>
-          <span class="metric-label">PLE &amp; Checkpoint Distinctions</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-num">15:1</span>
-          <span class="metric-label">Learner-to-Educator Ratio</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-num">STEM &amp; ICT</span>
-          <span class="metric-label">Modern Robotics &amp; Digital Labs</span>
-        </div>
-        <div class="metric-card">
-          <span class="metric-num">Day &amp; Boarding</span>
-          <span class="metric-label">Safe, Caring Jinja Campus</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    .crest-halo { width: 260px; height: 260px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(212,175,55,0.45); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 60px rgba(0,0,0,0.35); animation: levitate 5s ease-in-out infinite; }
+    .crest-halo img { width: 195px; height: 195px; object-fit: contain; }
+    @keyframes levitate { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 
-  <section id="about" class="section section-light">
-    <div class="container split-grid">
-      <div class="split-media">
-        <div class="crest-showcase">
-          <img src="assets/logo.png" alt="Hilton Junior School Crest" />
-          <div class="crest-caption">
-            <h3>Official School Crest</h3>
-            <p>“In God We Trust” anchors every lesson, assembly, and milestone at Hilton Junior School in Jinja.</p>
-          </div>
-        </div>
-      </div>
-      <div class="split-text">
-        <span class="eyebrow">WELCOME TO HILTON JUNIOR SCHOOL</span>
-        <h2>Where Academic Rigor Meets Unwavering Character.</h2>
-        <p>
-          Inspired by the world’s premier academic institutions and rooted firmly in Jinja, Eastern Uganda, Hilton Junior School provides a transformative educational foundation from Early Years through Upper Primary.
-        </p>
-        <p>
-          Our faculty combines personalized mentorship, Cambridge-aligned inquiry, and UNEB excellence so every child thrives locally and competes confidently on the global stage.
-        </p>
-        <div class="pillars-grid">
-          <div class="pillar">
-            <h4>Faith &amp; Integrity</h4>
-            <p>Grounded in God-fearing values, discipline, and servant leadership.</p>
-          </div>
-          <div class="pillar">
-            <h4>Global Inquiry</h4>
-            <p>Critical thinking, public speaking, coding, and bilingual fluency.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    .btn { display: inline-block; padding: 0.9rem 1.75rem; border-radius: 10px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-size: 0.95rem; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-crimson { background: var(--crimson); color: #FFF; box-shadow: 0 10px 25px rgba(200,16,46,0.35); }
+    .btn-navy { background: var(--navy); color: #FFF; }
+    .btn-outline-light { border: 1.5px solid rgba(255,255,255,0.65); color: #FFF; background: rgba(255,255,255,0.06); }
+    .btn-light { background: #FFF; color: var(--navy); }
+    .full-width { width: 100%; }
 
-  <section id="academics" class="section section-ivory">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="eyebrow">ACADEMIC EXCELLENCE</span>
-        <h2>Structured Pathways for Every Stage</h2>
-        <p>A dual-enriched framework harmonizing international inquiry with Uganda National Examinations Board (UNEB) mastery.</p>
-      </div>
+    .hero-metrics { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; }
+    .metric-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.16); border-top: 3px solid var(--gold); padding: 1.3rem; border-radius: 14px; }
+    .metric-num { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: #FFF; }
+    .metric-label { font-size: 0.88rem; color: #D3DDF0; }
 
-      <div class="tabs-bar" role="tablist">
-        <button class="tab-btn active" data-tab="early">Early Years (Nursery &amp; Kindergarten)</button>
-        <button class="tab-btn" data-tab="lower">Lower Primary (P.1 – P.3)</button>
-        <button class="tab-btn" data-tab="upper">Upper Primary (P.4 – P.7)</button>
-      </div>
+    /* Sections */
+    .section { padding: 5rem 0; }
+    .section-light { background: var(--white); }
+    .section-ivory { background: var(--ivory); }
+    .section-navy { background: var(--navy-deep); color: #FFF; }
+    .text-center { text-align: center; }
+    .eyebrow { display: inline-block; color: var(--crimson); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.15em; margin-bottom: 0.6rem; text-transform: uppercase; }
+    .eyebrow.gold { color: var(--gold-soft); }
+    .section-header { max-width: 720px; margin: 0 auto 3rem; }
+    .section-header h2 { font-size: clamp(2rem, 3.6vw, 2.85rem); margin-bottom: 0.75rem; }
+    .section-header.light h2 { color: #FFF; }
+    .section-header.light p { color: #D5DFEF; }
 
-      <div class="tab-panel active" id="tab-early">
-        <div class="academic-card">
-          <div>
-            <h3>Montessori &amp; Play-Based Discovery (Ages 3–5)</h3>
-            <p>Baby, Middle, and Top Class learners build phonetic literacy, numeracy, sensory motor skills, music, and social confidence in vibrant, secure classrooms.</p>
-            <ul class="check-list">
-              <li>Jolly Phonics &amp; Early Reading Mastery</li>
-              <li>Creative Arts, Rhythm &amp; Guided Play</li>
-              <li>Dedicated Pediatric Nurse &amp; Nutrition Plan</li>
-            </ul>
-          </div>
-          <div class="academic-highlight">
-            <span class="badge-navy">Foundation Stage</span>
-            <h4>Small Class Cohorts</h4>
-            <p>Two qualified early-childhood educators per classroom ensuring individual warmth and safety.</p>
-          </div>
-        </div>
-      </div>
+    /* About */
+    .split-grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 3.5rem; align-items: center; }
+    .crest-showcase { background: var(--ivory); border: 1px solid var(--border); border-top: 5px solid var(--navy); border-radius: 18px; padding: 2.5rem; text-align: center; box-shadow: var(--shadow); }
+    .crest-showcase img { width: 200px; height: 200px; object-fit: contain; margin-bottom: 1rem; }
+    .split-text h2 { font-size: 2.4rem; margin-bottom: 1rem; }
+    .split-text p { margin-bottom: 1rem; color: var(--muted); }
+    .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.6rem; }
+    .pillar { background: var(--ivory); padding: 1.25rem; border-left: 4px solid var(--crimson); border-radius: 10px; }
 
-      <div class="tab-panel" id="tab-lower">
-        <div class="academic-card">
-          <div>
-            <h3>Foundational Literacy, Numeracy &amp; Coding (P.1 – P.3)</h3>
-            <p>Transitioning young minds into structured inquiry through Cambridge Primary English, Mathematics, Science, Luganda/Lusoga/French, and interactive ICT.</p>
-            <ul class="check-list">
-              <li>Singapore Math &amp; Problem-Solving Labs</li>
-              <li>Junior Coding, Scratch &amp; Digital Citizenship</li>
-              <li>Weekly Swimming, Athletics &amp; Chapel</li>
-            </ul>
-          </div>
-          <div class="academic-highlight">
-            <span class="badge-navy">Discovery Stage</span>
-            <h4>Bilingual &amp; Digital Ready</h4>
-            <p>Hands-on science experiments and weekly library reading challenges.</p>
-          </div>
-        </div>
-      </div>
+    /* Tabs */
+    .tabs-bar { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .tab-btn { background: #FFF; border: 1.5px solid var(--border); color: var(--navy); padding: 0.8rem 1.45rem; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeUp 0.4s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .academic-card { background: #FFF; border: 1px solid var(--border); border-radius: 18px; padding: 2.5rem; display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; box-shadow: var(--shadow); }
+    .check-list { list-style: none; margin-top: 1.1rem; }
+    .check-list li { padding-left: 1.6rem; position: relative; margin-bottom: 0.55rem; font-weight: 500; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--crimson); font-weight: 800; }
+    .academic-highlight { background: var(--ivory); padding: 1.8rem; border-radius: 12px; border-top: 4px solid var(--crimson); }
+    .badge-navy { display: inline-block; background: var(--navy); color: #FFF; font-size: 0.74rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 6px; margin-bottom: 0.8rem; }
 
-      <div class="tab-panel" id="tab-upper">
-        <div class="academic-card">
-          <div>
-            <h3>Scholars &amp; PLE Leadership Track (P.4 – P.7)</h3>
-            <p>Intensive preparation for Primary Leaving Examinations (PLE) alongside Cambridge Checkpoint benchmarks, debate, entrepreneurship, and leadership.</p>
-            <ul class="check-list">
-              <li>100% First Grade PLE Track Record</li>
-              <li>Robotics, Science Fairs &amp; National Debate</li>
-              <li>Structured Boarding &amp; Evening Prep Mentorship</li>
-            </ul>
-          </div>
-          <div class="academic-highlight">
-            <span class="badge-crimson">Scholars Track</span>
-            <h4>Secondary Transition</h4>
-            <p>Tailored placement guidance for Uganda’s top national and international secondary schools.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="campus" class="section section-navy">
-    <div class="container">
-      <div class="section-header text-center light">
-        <span class="eyebrow gold">HOLISTIC DEVELOPMENT &amp; CAMPUS FACILITIES</span>
-        <h2>Life at Hilton Junior School, Jinja</h2>
-        <p>Safe transport across Jinja &amp; surrounding areas, nutritious meals, modern boarding wings, and vibrant co-curricular clubs.</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-box">
-          <div class="feature-icon">&#128187;</div>
-          
-  
+    /* Campus & Gallery */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; margin-bottom: 3rem; }
